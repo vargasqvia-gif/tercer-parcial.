@@ -1,0 +1,40 @@
+<app-menu></app-menu>
+
+<h2>LISTA DE COLCHONES</h2>
+
+@for (item of items; track item.id) {
+  <div class="card">
+    <p><b>ID:</b> {{ item.id }}</p>
+    <p><b>Tipo:</b> {{ item.tipo }}</p>
+    <p><b>Color:</b> {{ item.color }}</p>
+    <p><b>Material:</b> {{ item.material }}</p>
+
+    <button (click)="seleccionarEditar(item)">Editar</button>
+    <button (click)="eliminarColchon(item.id)">Eliminar</button>
+  </div>
+}
+
+<hr>
+
+<h2>CREAR COLCHÓN</h2>
+
+<form (ngSubmit)="crearColchon()">
+  <input type="text" placeholder="Tipo" [(ngModel)]="nuevoColchon.tipo" name="tipoN">
+  <input type="text" placeholder="Color" [(ngModel)]="nuevoColchon.color" name="colorN">
+  <input type="text" placeholder="Material" [(ngModel)]="nuevoColchon.material" name="materialN">
+  <button type="submit">Crear</button>
+</form>
+
+
+<!-- FORMULARIO DE EDICIÓN -->
+<div *ngIf="editarColchon">
+  <h2>EDITAR COLCHÓN</h2>
+
+  <form (ngSubmit)="guardarEdicion()">
+    <input type="text" [(ngModel)]="editarColchon.tipo" name="tipoE">
+    <input type="text" [(ngModel)]="editarColchon.color" name="colorE">
+    <input type="text" [(ngModel)]="editarColchon.material" name="materialE">
+    <button type="submit">Guardar Cambios</button>
+    
+  </form>
+</div>
